@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Demo preview — Prime HVAC | Frontdesk</title>
+<meta name="description" content="Demo preview: an AI booking assistant for Prime HVAC — chat replay, GIF and 60-second video.">
+<style>
+:root{--accent:#2f5d34;--accent-soft:color-mix(in srgb,var(--accent) 12%,#ffffff);--ink:#16211d;--muted:#5b6763;--line:#e3e1da;--paper:#fbfaf6;--card:#ffffff;--warn:#8a4b12;--warn-bg:#fff4e5;}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--paper);line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+.wrap{width:100%;max-width:1120px;margin:0 auto;padding:0 20px}
+.demo-bar{background:#14201c;color:#f4f1e8;font-size:13.5px;padding:9px 0;position:sticky;top:0;z-index:30}
+.demo-bar .wrap{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;justify-content:center;text-align:center}
+.pill{display:inline-block;background:#f2b84b;color:#2b1c00;font-weight:800;letter-spacing:.06em;text-transform:uppercase;font-size:11px;padding:3px 9px;border-radius:999px;white-space:nowrap}
+.demo-bar span.note{opacity:.88}
+header.site{border-bottom:1px solid var(--line);background:var(--card)}
+header.site .wrap{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;padding-top:16px;padding-bottom:16px}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.brand img.logo{width:48px;height:48px;object-fit:contain;border-radius:10px;background:#fff;border:1px solid var(--line);padding:4px}
+.brand .mono{width:48px;height:48px;border-radius:10px;display:grid;place-items:center;background:var(--accent);color:#fff;font-weight:800;font-size:18px;letter-spacing:.02em;flex:none}
+.brand strong{display:block;font-size:19px;line-height:1.2;overflow-wrap:anywhere}
+.brand small{color:var(--muted);font-size:13px}
+.head-phone{font-weight:700;text-decoration:none;color:var(--ink);white-space:nowrap}
+.head-phone:hover{color:var(--accent)}
+.hero{padding:44px 0 26px}
+.hero .grid{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:30px;align-items:start}
+.eyebrow{color:var(--accent);font-weight:800;text-transform:uppercase;letter-spacing:.08em;font-size:12.5px;margin:0 0 8px}
+h1{font-size:clamp(30px,4.4vw,46px);line-height:1.08;margin:0 0 14px;letter-spacing:-.02em;overflow-wrap:anywhere}
+.lede{font-size:18px;color:#37433f;margin:0 0 18px;max-width:56ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px;padding:0;list-style:none}
+.chips li{background:var(--accent-soft);border:1px solid color-mix(in srgb,var(--accent) 22%,#fff);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600}
+.cta-row{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:10px;padding:12px 18px;font-weight:750;font-size:15px;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:transform .08s ease,box-shadow .15s ease}
+.btn:hover{transform:translateY(-1px)}
+.btn-yes{background:var(--accent);color:#fff;box-shadow:0 8px 20px color-mix(in srgb,var(--accent) 30%,transparent)}
+.btn-ghost{background:#fff;color:var(--ink);border-color:var(--line)}
+.btn-sm{padding:9px 14px;font-size:14px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 12px 34px rgba(19,31,27,.07);overflow:hidden}
+.chat-head{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:13px 16px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#fff, #faf9f5)}
+.chat-head .who{display:flex;gap:10px;align-items:center;min-width:0}
+.avatar{width:34px;height:34px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:800;font-size:14px;flex:none}
+.chat-head strong{display:block;font-size:14.5px;line-height:1.2}
+.chat-head small{color:var(--muted);font-size:12px}
+.rec-pill{font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;background:var(--warn-bg);color:var(--warn);padding:4px 8px;border-radius:999px;white-space:nowrap}
+.chat-log{padding:16px;min-height:300px;max-height:430px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;background:#fcfbf8}
+.msg{max-width:88%;padding:10px 13px;border-radius:14px;font-size:14.5px;line-height:1.45;overflow-wrap:anywhere;white-space:pre-wrap}
+.msg.user{align-self:flex-end;background:var(--accent);color:#fff;border-bottom-right-radius:4px}
+.msg.assistant{align-self:flex-start;background:#fff;border:1px solid var(--line);border-bottom-left-radius:4px}
+.typing{align-self:flex-start;display:inline-flex;gap:4px;padding:11px 13px;background:#fff;border:1px solid var(--line);border-radius:14px}
+.typing i{width:6px;height:6px;border-radius:50%;background:#9aa5a1;animation:blink 1s infinite ease-in-out}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes blink{0%,80%,100%{opacity:.25}40%{opacity:1}}
+.booking-card{align-self:stretch;border:1px solid color-mix(in srgb,var(--accent) 35%,#fff);background:var(--accent-soft);border-radius:14px;padding:12px 14px;font-size:14px}
+.booking-card strong{display:block;font-size:14.5px;margin-bottom:2px}
+.booking-card .slot{font-weight:800;color:var(--accent)}
+.chat-foot{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:11px 14px;border-top:1px solid var(--line);background:#fff}
+.chat-foot small{color:var(--muted);font-size:12px;max-width:36ch}
+.media-stack{display:grid;gap:18px}
+.media-card{padding:14px}
+.media-card h3{margin:0 0 10px;font-size:15px}
+.media-card img,.media-card video{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line);background:#0f1613}
+.media-card p{margin:8px 0 0;color:var(--muted);font-size:13px}
+section.facts{padding:22px 0 8px}
+h2{font-size:clamp(22px,3vw,30px);margin:0 0 14px;letter-spacing:-.01em}
+.service-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.service{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.service h3{margin:0 0 6px;font-size:16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.price{font-size:13px;font-weight:800;background:var(--accent);color:#fff;border-radius:999px;padding:2px 10px;white-space:nowrap}
+.service p{margin:0;color:#46534f;font-size:14px}
+.faq-grid{display:grid;gap:10px}
+details.faq{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 15px}
+details.faq summary{cursor:pointer;font-weight:700}
+details.faq p{margin:8px 0 0;color:#46534f}
+.two-col{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.info-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.info-card h3{margin:0 0 8px;font-size:16px}
+.info-card ul{margin:0;padding-left:18px;color:#46534f}
+.info-card p{margin:0;color:#46534f}
+.yes-band{margin:14px 0 24px;border-radius:18px;padding:26px 22px;background:linear-gradient(135deg,var(--accent),color-mix(in srgb,var(--accent) 62%,#0d1613));color:#fff;display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center;justify-content:space-between}
+.yes-band h2{margin:0 0 4px;color:#fff;font-size:clamp(21px,2.8vw,28px)}
+.yes-band p{margin:0;opacity:.92;max-width:58ch}
+.yes-band .btn-yes{background:#fff;color:var(--accent)}
+footer.site{border-top:1px solid var(--line);background:#fff;padding:22px 0 34px;color:var(--muted);font-size:13.5px}
+footer.site .row{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:space-between}
+.unsubscribe{margin:0;font-size:13.5px;color:#46534f;overflow-wrap:anywhere}
+.unsubscribe a{color:var(--accent)}
+.small{font-size:12.5px;color:var(--muted)}
+@media (max-width:860px){.hero .grid{grid-template-columns:minmax(0,1fr)}.hero{padding-top:28px}.media-stack{grid-template-columns:minmax(0,1fr)}.chat-log{max-height:360px}}
+@media (max-width:480px){.wrap{padding:0 14px}.btn{width:100%}.cta-row{flex-direction:column}.chat-foot{flex-direction:column;align-items:flex-start}.chat-foot .btn{width:auto}}
+</style>
+</head>
+<body>
+<div class="demo-bar" id="demo-preview-label"><div class="wrap"><span class="pill">Demo preview</span><span class="note">Independent preview for Prime HVAC — not the official website. Nothing here books a real appointment or sends real email.</span></div></div>
+<header class="site"><div class="wrap">
+  <div class="brand"><img class="logo" src="logo.png" alt="Prime HVAC logo" width="48" height="48" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'"><span class="mono" style="display:none">PR</span><div><strong>Prime HVAC</strong><small>AI booking assistant — demo preview</small></div></div>
+  <a class="head-phone" href="tel:+13348032522">(334) 803-2522</a>
+</div></header>
+<main>
+<section class="hero"><div class="wrap"><div class="grid">
+  <div>
+    <p class="eyebrow">Demo preview · recorded live Gemini agent run</p>
+    <h1>Prime HVAC — answers questions and books visits while you're on the job.</h1>
+    <p class="lede">Watch a real conversation recorded with the live Gemini agent for Prime HVAC: a visitor says <strong>“AC not cooling”</strong>, answers a safety question, picks an opening and books a visit. All facts below come from Prime HVAC's own website.</p>
+    <ul class="chips"><li>Serves Dothan, Enterprise, Ozark + more</li><li>Call (334) 803-2522</li><li>primehvacdothan.com</li></ul>
+    <div class="cta-row">
+      <a class="btn btn-yes" id="yes-button" href="mailto:hepticguy0001@gmail.com?subject=Yes%2C%20I%20want%20this%20%E2%80%94%20Prime%20HVAC&amp;body=Hi%20Harsh%2C%0A%0AI%20saw%20the%20demo%20preview%20for%20Prime%20HVAC%20and%20I%20want%20this%20on%20my%20website.%0A%0ABusiness%3A%20Prime%20HVAC%0AWebsite%3A%20primehvacdothan.com%0A%0AThanks%2C%0A">Yes, I want this</a>
+      <a class="btn btn-ghost" href="#video">Watch the 60-second video</a>
+    </div>
+  </div>
+  <div class="panel" id="chat-widget">
+    <div class="chat-head">
+      <div class="who"><span class="avatar">P</span><div><strong>Prime HVAC assistant</strong><small>Recorded conversation · live Gemini agent</small></div></div>
+      <span class="rec-pill">Demo preview</span>
+    </div>
+    <div class="chat-log" id="chat-log" aria-live="polite"></div>
+    <div class="chat-foot">
+      <small>Sample weekday openings are shown in this demo preview; real availability comes from the business&#x27;s calendar. This is a replay of a recorded conversation, not a live chatbot on this page.</small>
+      <button class="btn btn-ghost btn-sm" id="chat-replay" type="button">Replay conversation</button>
+    </div>
+  </div>
+</div></div></section>
+
+<section class="facts" id="video"><div class="wrap">
+  <div class="media-stack">
+    <div class="panel media-card">
+      <h3>60-second walkthrough <span class="small">(MP4 · 1280×720)</span></h3>
+      <video id="demo-video" controls playsinline preload="metadata">
+        <source src="demo.mp4" type="video/mp4">
+        Your browser can't play this video. <a href="demo.mp4">Download demo.mp4</a>.
+      </video>
+      <p>Recorded walkthrough of the Prime HVAC demo: chat → booking confirmed → owner/customer email previews.</p>
+    </div>
+    <div class="panel media-card">
+      <h3>Short GIF preview <span class="small">(10 seconds)</span></h3>
+      <img id="demo-gif" src="demo.gif" alt="10-second GIF preview of the Prime HVAC booking chat" width="960" height="624" loading="lazy">
+    </div>
+  </div>
+</div></section>
+
+<section class="facts"><div class="wrap">
+  <p class="eyebrow">From Prime HVAC's website</p>
+  <h2>Services Prime HVAC offers</h2>
+  <div class="service-grid"><article class="service"><h3><span>Air Conditioning</span></h3><p>AC services including air conditioning service, repairs, and installations.</p></article><article class="service"><h3><span>Heating</span></h3><p>Heating installations, service, and repairs.</p></article><article class="service"><h3><span>Heat Pumps</span></h3><p>Heat pump repairs, installation, and maintenance.</p></article><article class="service"><h3><span>Maintenance Agreements</span></h3><p>Maintenance plans and agreements to keep HVAC systems running smoothly with priority service and regular tune-ups.</p></article><article class="service"><h3><span>AC Repair</span></h3><p>Cost-effective repair solutions for central air conditioners, ductless conditioners, and heat pumps.</p></article><article class="service"><h3><span>AC Installation</span></h3><p>Air conditioning installation services.</p></article><article class="service"><h3><span>Heating Repair</span></h3><p>Heating system repairs and troubleshooting for furnaces and other heating equipment.</p></article><article class="service"><h3><span>Heating Installation</span></h3><p>Heater replacement and furnace installation for heat pumps, furnaces, ductless systems, and boilers.</p></article><article class="service"><h3><span>Duct Cleaning</span></h3><p>Duct cleaning services to transform indoor air quality.</p></article></div>
+</div></section>
+
+<section class="facts"><div class="wrap">
+  <h2>Hours, service area &amp; contact</h2>
+  <div class="two-col">
+    <div class="info-card"><h3>Hours</h3><p>Hours were not listed on the extracted pages — call the business to confirm.</p><p class="small" style="margin-top:8px">Sample weekday openings are shown in this demo preview; real availability comes from the business&#x27;s calendar.</p></div>
+    <div class="info-card"><h3>Service area</h3><p>Cities: Dothan, Enterprise, Ozark, Midland City, Headland, Newton</p><p>ZIP codes: 36301, 36303, 36305, 36345, 36350</p><p style="margin-top:8px"><a href="tel:+13348032522">Call (334) 803-2522</a></p></div>
+  </div>
+</div></section>
+
+<section class="facts"><div class="wrap"><h2>Common questions</h2><div class="faq-grid"><details class="faq"><summary>What types of air conditioners do you repair?</summary><p>As a full-service HVAC contractor, Prime HVAC repairs all types of air conditioners, including Central Air Conditioners, Ductless Conditioners, and Heat Pumps, across all makes and models.</p></details><details class="faq"><summary>When should I replace my old heater instead of repairing it?</summary><p>The general guideline is to stop repairing an old unit when the price comes close to half a replacement cost, or when it reaches around 15 years of service.</p></details><details class="faq"><summary>How do ductless systems work?</summary><p>Ductless systems use evaporation and condensation from refrigerant to transfer heat. In cooling mode, refrigerant absorbs heat from inside and releases it outdoors; in heating mode, the reverse happens using a reversible valve, utilizing air handlers controlled via independent thermostats.</p></details></div></div></section>
+
+<section><div class="wrap">
+  <div class="yes-band">
+    <div><h2>Want this on Prime HVAC's website?</h2><p>Click below to open an email with "Prime HVAC" already in the subject line.</p></div>
+    <a class="btn btn-yes" href="mailto:hepticguy0001@gmail.com?subject=Yes%2C%20I%20want%20this%20%E2%80%94%20Prime%20HVAC&amp;body=Hi%20Harsh%2C%0A%0AI%20saw%20the%20demo%20preview%20for%20Prime%20HVAC%20and%20I%20want%20this%20on%20my%20website.%0A%0ABusiness%3A%20Prime%20HVAC%0AWebsite%3A%20primehvacdothan.com%0A%0AThanks%2C%0A">Yes, I want this</a>
+  </div>
+</div></section>
+</main>
+
+<footer class="site"><div class="wrap">
+  <div class="row">
+    <p class="unsubscribe" id="unsubscribe-line">Not interested? <a href="mailto:hepticguy0001@gmail.com?subject=Unsubscribe%20%E2%80%94%20Prime%20HVAC&amp;body=Please%20remove%20me%20from%20future%20outreach%20emails.">Unsubscribe here</a> (opens an email to hepticguy0001@gmail.com with "Prime HVAC" in the subject) — or just reply “stop”.</p>
+    <a class="small" href="../..">All demo previews</a>
+  </div>
+  <p class="small" style="margin-top:12px">Demo preview — generated to illustrate an AI booking assistant for Prime HVAC. Not affiliated with or endorsed by Prime HVAC; facts, services, prices and hours are taken from Prime HVAC's public website (primehvacdothan.com). No real bookings, emails or SMS are sent from this page.</p>
+</div></footer>
+<script>
+const CONVERSATION = [{"role": "user", "text": "AC not cooling"}, {"role": "assistant", "text": "I don't have that in the business info I can see, so the team will confirm. I can book a visit or take a message — which do you prefer?"}, {"role": "user", "text": "It runs, no gas or burning smell. 36301"}, {"role": "assistant", "text": "Good news — Dothan is in our service area. I have two openings: 1) Mon, Dec 28 at 8:00 AM and 2) Mon, Dec 28 at 9:00 AM. Which works better?"}, {"role": "user", "text": "The first one works"}, {"role": "assistant", "text": "Thanks — I have you down for Mon, Dec 28 at 8:00 AM. Could you share your name and email and phone so I can finish the booking?"}, {"role": "user", "text": "Dana Whitfield, dana@example.com, 602-555-0199"}, {"role": "assistant", "text": "You're booked for Mon, Dec 28 at 8:00 AM. A confirmation is on its way to dana@example.com."}];
+const BOOKING = {"confirmed": true, "slot": "Mon, Dec 28 at 8:00 AM", "title": "Booking confirmed (demo preview)", "detail": "Name: Dana Whitfield · dana@example.com · 602-555-0199 — sample details for this demo."};
+
+(function(){
+  const convo = CONVERSATION;
+  const booking = BOOKING;
+  const log = document.getElementById('chat-log');
+  const replayBtn = document.getElementById('chat-replay');
+  const widget = document.getElementById('chat-widget');
+  let runId = 0, started = false;
+  const sleep = (ms) => new Promise(r => setTimeout(r, ms));
+  function scrollDown(){ log.scrollTop = log.scrollHeight; }
+  function addMessage(role, text){
+    const div = document.createElement('div');
+    div.className = 'msg ' + role;
+    div.textContent = text;
+    log.appendChild(div); scrollDown(); return div;
+  }
+  function addTyping(){
+    const t = document.createElement('div');
+    t.className = 'typing'; t.setAttribute('aria-label', 'Assistant is typing');
+    t.innerHTML = '<i></i><i></i><i></i>';
+    log.appendChild(t); scrollDown(); return t;
+  }
+  function addBookingCard(){
+    if(!booking || !booking.confirmed) return;
+    const card = document.createElement('div');
+    card.className = 'booking-card'; card.id = 'booking-card';
+    const title = document.createElement('strong');
+    title.textContent = booking.title || 'Booking confirmed';
+    card.appendChild(title);
+    if(booking.slot){
+      const slot = document.createElement('div'); slot.className = 'slot'; slot.id = 'booking-slot';
+      slot.textContent = booking.slot; card.appendChild(slot);
+    }
+    if(booking.detail){
+      const d = document.createElement('div'); d.className = 'small'; d.textContent = booking.detail; card.appendChild(d);
+    }
+    log.appendChild(card); scrollDown();
+  }
+  async function replay(){
+    const id = ++runId;
+    log.innerHTML = '';
+    await sleep(250);
+    for(const item of convo){
+      if(id !== runId) return;
+      if(item.role === 'user'){
+        addMessage('user', item.text);
+        await sleep(380);
+      } else {
+        const typing = addTyping();
+        const wait = Math.min(1150, 360 + String(item.text).length * 4);
+        await sleep(wait);
+        if(id !== runId) return;
+        typing.remove();
+        addMessage('assistant', item.text);
+        await sleep(320);
+      }
+    }
+    if(id === runId) addBookingCard();
+  }
+  if(replayBtn){ replayBtn.addEventListener('click', function(){ replay(); }); }
+  if(widget && 'IntersectionObserver' in window){
+    const obs = new IntersectionObserver(function(entries){
+      for(const entry of entries){
+        if(entry.isIntersecting && !started){ started = true; replay(); obs.disconnect(); }
+      }
+    }, {threshold: 0.25});
+    obs.observe(widget);
+  } else if(!started){ started = true; replay(); }
+})();
+
+</script>
+</body>
+</html>
