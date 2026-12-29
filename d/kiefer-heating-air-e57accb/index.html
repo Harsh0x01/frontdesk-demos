@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Demo preview — Kiefer Heating &amp; Air booking assistant</title>
+<meta name="description" content="Demo preview: a website booking assistant built for Kiefer Heating &amp; Air.">
+<style>
+:root{--accent:#3f5d2a;--accent-soft:color-mix(in srgb,var(--accent) 12%,#ffffff);--ink:#16211d;--muted:#5b6763;--line:#e3e1da;--paper:#fbfaf6;--card:#ffffff;--warn:#8a4b12;--warn-bg:#fff4e5;}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--paper);line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+.wrap{width:100%;max-width:1120px;margin:0 auto;padding:0 20px}
+.demo-bar{background:#14201c;color:#f4f1e8;font-size:13.5px;padding:9px 0;position:sticky;top:0;z-index:30}
+.demo-bar .wrap{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;justify-content:center;text-align:center}
+.pill{display:inline-block;background:#f2b84b;color:#2b1c00;font-weight:800;letter-spacing:.06em;text-transform:uppercase;font-size:11px;padding:3px 9px;border-radius:999px;white-space:nowrap}
+.demo-bar span.note{opacity:.88}
+header.site{border-bottom:1px solid var(--line);background:var(--card)}
+header.site .wrap{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;padding-top:16px;padding-bottom:16px}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.brand img.logo{width:48px;height:48px;object-fit:contain;border-radius:10px;background:#fff;border:1px solid var(--line);padding:4px}
+.brand .mono{width:48px;height:48px;border-radius:10px;display:grid;place-items:center;background:var(--accent);color:#fff;font-weight:800;font-size:18px;letter-spacing:.02em;flex:none}
+.brand strong{display:block;font-size:19px;line-height:1.2;overflow-wrap:anywhere}
+.brand small{color:var(--muted);font-size:13px}
+.head-phone{font-weight:700;text-decoration:none;color:var(--ink);white-space:nowrap}
+.head-phone:hover{color:var(--accent)}
+.hero{padding:44px 0 26px}
+.hero .grid{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:30px;align-items:start}
+.eyebrow{color:var(--accent);font-weight:800;text-transform:uppercase;letter-spacing:.08em;font-size:12.5px;margin:0 0 8px}
+h1{font-size:clamp(30px,4.4vw,46px);line-height:1.08;margin:0 0 14px;letter-spacing:-.02em;overflow-wrap:anywhere}
+.lede{font-size:18px;color:#37433f;margin:0 0 18px;max-width:56ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px;padding:0;list-style:none}
+.chips li{background:var(--accent-soft);border:1px solid color-mix(in srgb,var(--accent) 22%,#fff);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600}
+.cta-row{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:10px;padding:12px 18px;font-weight:750;font-size:15px;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:transform .08s ease,box-shadow .15s ease}
+.btn:hover{transform:translateY(-1px)}
+.btn-yes{background:var(--accent);color:#fff;box-shadow:0 8px 20px color-mix(in srgb,var(--accent) 30%,transparent)}
+.btn-ghost{background:#fff;color:var(--ink);border-color:var(--line)}
+.btn-sm{padding:9px 14px;font-size:14px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 12px 34px rgba(19,31,27,.07);overflow:hidden}
+.chat-head{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:13px 16px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#fff, #faf9f5)}
+.chat-head .who{display:flex;gap:10px;align-items:center;min-width:0}
+.avatar{width:34px;height:34px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:800;font-size:14px;flex:none}
+.chat-head strong{display:block;font-size:14.5px;line-height:1.2}
+.chat-head small{color:var(--muted);font-size:12px}
+.rec-pill{font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;background:var(--warn-bg);color:var(--warn);padding:4px 8px;border-radius:999px;white-space:nowrap}
+.chat-log{padding:16px;min-height:300px;max-height:430px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;background:#fcfbf8}
+.msg{max-width:88%;padding:10px 13px;border-radius:14px;font-size:14.5px;line-height:1.45;overflow-wrap:anywhere;white-space:pre-wrap}
+.msg.user{align-self:flex-end;background:var(--accent);color:#fff;border-bottom-right-radius:4px}
+.msg.assistant{align-self:flex-start;background:#fff;border:1px solid var(--line);border-bottom-left-radius:4px}
+.typing{align-self:flex-start;display:inline-flex;gap:4px;padding:11px 13px;background:#fff;border:1px solid var(--line);border-radius:14px}
+.typing i{width:6px;height:6px;border-radius:50%;background:#9aa5a1;animation:blink 1s infinite ease-in-out}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes blink{0%,80%,100%{opacity:.25}40%{opacity:1}}
+.booking-card{align-self:stretch;border:1px solid color-mix(in srgb,var(--accent) 35%,#fff);background:var(--accent-soft);border-radius:14px;padding:12px 14px;font-size:14px}
+.booking-card strong{display:block;font-size:14.5px;margin-bottom:2px}
+.booking-card .slot{font-weight:800;color:var(--accent)}
+.chat-foot{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:11px 14px;border-top:1px solid var(--line);background:#fff}
+.chat-foot small{color:var(--muted);font-size:12px;max-width:36ch}
+.media-stack{display:grid;gap:18px}
+.media-card{padding:14px}
+.media-card h3{margin:0 0 10px;font-size:15px}
+.media-card img,.media-card video{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line);background:#0f1613}
+.media-card p{margin:8px 0 0;color:var(--muted);font-size:13px}
+section.facts{padding:22px 0 8px}
+h2{font-size:clamp(22px,3vw,30px);margin:0 0 14px;letter-spacing:-.01em}
+.service-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.service{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.service h3{margin:0 0 6px;font-size:16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.price{font-size:13px;font-weight:800;background:var(--accent);color:#fff;border-radius:999px;padding:2px 10px;white-space:nowrap}
+.service p{margin:0;color:#46534f;font-size:14px}
+.faq-grid{display:grid;gap:10px}
+details.faq{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 15px}
+details.faq summary{cursor:pointer;font-weight:700}
+details.faq p{margin:8px 0 0;color:#46534f}
+.two-col{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.info-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.info-card h3{margin:0 0 8px;font-size:16px}
+.info-card ul{margin:0;padding-left:18px;color:#46534f}
+.info-card p{margin:0;color:#46534f}
+.yes-band{margin:14px 0 24px;border-radius:18px;padding:26px 22px;background:linear-gradient(135deg,var(--accent),color-mix(in srgb,var(--accent) 62%,#0d1613));color:#fff;display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center;justify-content:space-between}
+.yes-band h2{margin:0 0 4px;color:#fff;font-size:clamp(21px,2.8vw,28px)}
+.yes-band p{margin:0;opacity:.92;max-width:58ch}
+.yes-band .btn-yes{background:#fff;color:var(--accent)}
+footer.site{border-top:1px solid var(--line);background:#fff;padding:22px 0 34px;color:var(--muted);font-size:13.5px}
+footer.site .row{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:space-between}
+.unsubscribe{margin:0;font-size:13.5px;color:#46534f;overflow-wrap:anywhere}
+.unsubscribe a{color:var(--accent)}
+.small{font-size:12.5px;color:var(--muted)}
+@media (max-width:860px){.hero .grid{grid-template-columns:minmax(0,1fr)}.hero{padding-top:28px}.media-stack{grid-template-columns:minmax(0,1fr)}.chat-log{max-height:360px}}
+@media (max-width:480px){.wrap{padding:0 14px}.btn{width:100%}.cta-row{flex-direction:column}.chat-foot{flex-direction:column;align-items:flex-start}.chat-foot .btn{width:auto}}
+
+.chat-log{min-height:340px;max-height:440px}
+.chips-row{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 10px;background:#fcfbf8}
+.chips-row button{font:inherit;font-size:13px;font-weight:650;border:1px solid color-mix(in srgb,var(--accent) 30%,#fff);background:#fff;color:var(--accent);border-radius:999px;padding:6px 11px;cursor:pointer}
+.chips-row button:hover{background:var(--accent-soft)}
+.chat-form{display:flex;gap:8px;padding:11px 14px;border-top:1px solid var(--line);background:#fff}
+.chat-form input{flex:1;min-width:0;font:inherit;font-size:14.5px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;outline:none}
+.chat-form input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.chat-form button{font:inherit;font-weight:750;border:0;border-radius:10px;background:var(--accent);color:#fff;padding:0 16px;cursor:pointer}
+.mail-preview{align-self:stretch;border:1px dashed #c9c5ba;background:#fff;border-radius:12px;padding:10px 12px;font-size:13px;color:#46534f;white-space:pre-wrap}
+.mail-preview b{color:var(--ink)}
+.live-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#2f9e5b;margin-right:6px;vertical-align:middle}
+</style>
+</head>
+<body>
+<div class="demo-bar"><div class="wrap"><span class="pill">Demo preview</span><span class="note">Built by Harsh Vardhan Sahu for Kiefer Heating &amp; Air. Not the official website. Nothing here books a real appointment or sends real email.</span></div></div>
+<header class="site"><div class="wrap">
+  <div class="brand"><span class="mono">KH</span><div><strong>Kiefer Heating &amp; Air</strong><small>Website booking assistant · demo preview</small></div></div>
+  <a class="head-phone" href="tel:+18595724800">(859) 572-4800</a>
+</div></header>
+<main>
+<section class="hero"><div class="wrap"><div class="grid">
+  <div>
+    <p class="eyebrow">Try it yourself · 30 seconds</p>
+    <h1>Kiefer Heating &amp; Air, booking visits even when the office is closed.</h1>
+    <p class="lede">This assistant knows Kiefer Heating &amp; Air's services, hours and service area. Type a problem like <strong>“my AC isn't cooling”</strong> and a ZIP such as <strong>41001</strong>, pick a time, and see the booking the owner would get by email.</p>
+    <ul class="chips"><li>Serves Newport, Bellevue, Fort Thomas + more</li><li>Call (859) 572-4800</li><li>kieferheatingac.com</li></ul>
+    <div class="cta-row">
+      <a class="btn btn-yes" href="mailto:harshvsahu23@gmail.com?subject=Yes%2C%20I%20want%20this%20%E2%80%94%20Kiefer%20Heating%20%26%20Air&amp;body=Hi%20Harsh%2C%0A%0AI%20tried%20the%20booking%20assistant%20demo%20for%20Kiefer%20Heating%20%26%20Air%20and%20I%27d%20like%20to%20talk%20about%20it.%0A%0AThanks%2C%0A">I'd like this on my site</a>
+      <a class="btn btn-ghost" href="#services">See the info it uses</a>
+    </div>
+  </div>
+  <div class="panel" id="chat-widget">
+    <div class="chat-head">
+      <div class="who"><span class="avatar">K</span><div><strong>Kiefer Heating &amp; Air assistant</strong><small><span class="live-dot"></span>Interactive demo</small></div></div>
+      <span class="rec-pill">Demo preview</span>
+    </div>
+    <div class="chat-log" id="chat-log" aria-live="polite"></div>
+    <div class="chips-row" id="chips"></div>
+    <form class="chat-form" id="chat-form" autocomplete="off"><input id="chat-input" type="text" placeholder="Type a message…" aria-label="Message"><button type="submit">Send</button></form>
+  </div>
+</div></div></section>
+
+<section class="facts" id="services"><div class="wrap">
+  <p class="eyebrow">From Kiefer Heating &amp; Air's website</p>
+  <h2>Services the assistant knows about</h2>
+  <div class="service-grid"><article class="service"><h3><span>Preventative maintenance</span></h3><p>Seasonal tune-ups and maintenance plans.</p></article><article class="service"><h3><span>Heating</span></h3><p>Gas and oil furnaces, heat pumps, ductless mini-splits and boiler heat.</p></article><article class="service"><h3><span>Cooling</span></h3><p>Central air conditioning, ductless mini-splits and heat pump cooling.</p></article><article class="service"><h3><span>Boilers</span></h3><p>Hot water and radiant boilers, gas and oil.</p></article><article class="service"><h3><span>Thermostats</span></h3><p>Standard, programmable and smart thermostats.</p></article><article class="service"><h3><span>Air quality</span></h3><p>Filtration, air purifiers, humidifiers, dehumidifiers and ventilation.</p></article></div>
+</div></section>
+
+<section class="facts"><div class="wrap">
+  <h2>Hours, service area &amp; contact</h2>
+  <div class="two-col">
+    <div class="info-card"><h3>Office hours</h3><ul><li><b>Mon</b> 8 AM–4 PM</li><li><b>Tue</b> 8 AM–4 PM</li><li><b>Wed</b> 8 AM–4 PM</li><li><b>Thu</b> 8 AM–4 PM</li><li><b>Fri</b> 8 AM–4 PM</li><li><b>Sat</b> Closed</li><li><b>Sun</b> Closed</li></ul></div>
+    <div class="info-card"><h3>Service area</h3><p>Newport, Bellevue, Fort Thomas, Covington, Florence, Erlanger, Alexandria, Cincinnati</p><p style="margin-top:8px"><a href="tel:+18595724800">Call (859) 572-4800</a></p></div>
+  </div>
+</div></section>
+
+<section class="facts"><div class="wrap"><h2>Common questions it answers</h2><div class="faq-grid"><details class="faq"><summary>How long have you been in business?</summary><p>Kiefer Heating &amp; Air is family-owned and operated locally since 1988.</p></details><details class="faq"><summary>What areas do you serve?</summary><p>Northern Kentucky and Greater Cincinnati. We are licensed in Kentucky and Ohio.</p></details><details class="faq"><summary>Do you have discounts?</summary><p>Yes, ask about our senior and veteran discounts.</p></details><details class="faq"><summary>Do you offer emergency service?</summary><p>Yes, we have emergency on-call service. Call (859) 572-4800.</p></details></div></div></section>
+
+<section><div class="wrap">
+  <div class="yes-band">
+    <div><h2>Want this on Kiefer Heating &amp; Air's website?</h2><p>Free until it books your first 3 jobs, then $199/month. Setup and changes are done for you.</p></div>
+    <a class="btn btn-yes" href="mailto:harshvsahu23@gmail.com?subject=Yes%2C%20I%20want%20this%20%E2%80%94%20Kiefer%20Heating%20%26%20Air&amp;body=Hi%20Harsh%2C%0A%0AI%20tried%20the%20booking%20assistant%20demo%20for%20Kiefer%20Heating%20%26%20Air%20and%20I%27d%20like%20to%20talk%20about%20it.%0A%0AThanks%2C%0A">I'd like this</a>
+  </div>
+</div></section>
+</main>
+<footer class="site"><div class="wrap">
+  <div class="row"><p class="unsubscribe">Not interested? <a href="mailto:harshvsahu23@gmail.com?subject=Unsubscribe%20%E2%80%94%20Kiefer%20Heating%20%26%20Air&amp;body=Please%20remove%20me%20from%20future%20outreach%20emails.">Let me know here</a> or just reply “stop”.</p></div>
+  <p class="small" style="margin-top:12px">Demo preview made to show a website booking assistant for Kiefer Heating &amp; Air. Not affiliated with or endorsed by Kiefer Heating &amp; Air; details come from its public website (kieferheatingac.com). No real bookings, emails or texts are sent from this page.</p>
+</div></footer>
+<script>
+(function(){
+const C={"name": "Kiefer Heating & Air", "phone": "(859) 572-4800", "tz": "America/New_York", "hours": {"monday": [{"start": "08:00", "end": "16:00"}], "tuesday": [{"start": "08:00", "end": "16:00"}], "wednesday": [{"start": "08:00", "end": "16:00"}], "thursday": [{"start": "08:00", "end": "16:00"}], "friday": [{"start": "08:00", "end": "16:00"}], "saturday": [], "sunday": []}, "zips": {"41071": "Newport", "41073": "Bellevue", "41074": "Dayton", "41075": "Fort Thomas", "41076": "Cold Spring", "41011": "Covington", "41014": "Covington", "41015": "Covington", "41016": "Covington", "41017": "Fort Mitchell", "41018": "Erlanger", "41042": "Florence", "41001": "Alexandria", "45202": "Cincinnati", "45206": "Cincinnati", "45208": "Cincinnati", "45226": "Cincinnati", "45230": "Cincinnati"}, "cities": ["Newport", "Bellevue", "Fort Thomas", "Covington", "Florence", "Erlanger", "Alexandria", "Cincinnati"], "ownerEmail": "KieferHeating@gmail.com", "hoursText": "Office hours are Monday to Friday, 8 AM to 4 PM, with emergency on-call service at (859) 572-4800. For weekends, call to confirm.", "kb": [{"k": ["long", "been", "business"], "a": "Kiefer Heating & Air is family-owned and operated locally since 1988."}, {"k": ["areas", "serve"], "a": "Northern Kentucky and Greater Cincinnati. We are licensed in Kentucky and Ohio."}, {"k": ["discounts"], "a": "Yes, ask about our senior and veteran discounts."}, {"k": ["emergency"], "a": "Yes, we have emergency on-call service. Call (859) 572-4800."}, {"k": ["preventative", "maintenance", "seasonal", "tune", "ups", "plans"], "a": "Yes, Kiefer Heating & Air offers preventative maintenance: Seasonal tune-ups and maintenance plans. The technician confirms the price on site. Want me to book a visit?"}, {"k": ["heating", "gas", "oil", "furnaces", "heat", "pumps", "ductless", "mini", "splits", "boiler"], "a": "Yes, Kiefer Heating & Air offers heating: Gas and oil furnaces, heat pumps, ductless mini-splits and boiler heat. The technician confirms the price on site. Want me to book a visit?"}, {"k": ["cooling", "central", "air", "conditioning", "ductless", "mini", "splits", "heat", "pump"], "a": "Yes, Kiefer Heating & Air offers cooling: Central air conditioning, ductless mini-splits and heat pump cooling. The technician confirms the price on site. Want me to book a visit?"}, {"k": ["boilers", "hot", "water", "radiant", "gas", "oil"], "a": "Yes, Kiefer Heating & Air offers boilers: Hot water and radiant boilers, gas and oil. The technician confirms the price on site. Want me to book a visit?"}, {"k": ["thermostats", "standard", "programmable", "smart"], "a": "Yes, Kiefer Heating & Air offers thermostats: Standard, programmable and smart thermostats. The technician confirms the price on site. Want me to book a visit?"}, {"k": ["air", "quality", "filtration", "purifiers", "humidifiers", "dehumidifiers", "ventilation"], "a": "Yes, Kiefer Heating & Air offers air quality: Filtration, air purifiers, humidifiers, dehumidifiers and ventilation. The technician confirms the price on site. Want me to book a visit?"}], "always": false, "greet": "Hi! I'm the booking assistant for Kiefer Heating & Air. Tell me what's going on with your heating or cooling and I can book a visit, or ask me about services, hours or your area."};
+const $=id=>document.getElementById(id);
+const log=$('chat-log'),chipsEl=$('chips'),form=$('chat-form'),inp=$('chat-input');
+let st={step:null,d:{}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function bubble(t,who){const el=document.createElement('div');el.className='msg '+who;el.textContent=t;log.appendChild(el);log.scrollTop=log.scrollHeight;return el}
+function block(cls,h){const el=document.createElement('div');el.className=cls;el.innerHTML=h;log.appendChild(el);log.scrollTop=log.scrollHeight}
+function chips(a){chipsEl.innerHTML='';(a||[]).forEach(t=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=()=>send(t);chipsEl.appendChild(b)})}
+const MAIN=['Book a visit','My AC isn\u2019t cooling','No heat','What are your hours?','Do you serve my area?'];
+const norm=s=>' '+s.toLowerCase().replace(/[^a-z0-9 ]+/g,' ').replace(/\s+/g,' ')+' ';
+const DAYS=['sunday','monday','tuesday','wednesday','thursday','friday','saturday'];
+function nowParts(){const p=new Intl.DateTimeFormat('en-US',{timeZone:C.tz,year:'numeric',month:'2-digit',day:'2-digit',weekday:'long',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date());const g=k=>p.find(x=>x.type===k).value;return{y:+g('year'),m:+g('month'),d:+g('day'),wd:g('weekday').toLowerCase(),min:(+g('hour')%24)*60+(+g('minute'))}}
+const toMin=v=>{const[a,b]=v.split(':').map(Number);return a*60+b};
+const fmt=x=>{const h=Math.floor(x/60),m=x%60;return (h%12||12)+(m?':'+String(m).padStart(2,'0'):'')+' '+(h<12?'AM':'PM')};
+function openState(){if(C.always)return 'Open now, 24/7.';const n=nowParts();const r=(C.hours[n.wd]||[]).find(r=>n.min>=toMin(r.start)&&n.min<toMin(r.end));return r?'Open now until '+fmt(toMin(r.end)):'Closed right now. I can still book you in.'}
+function slots(){const n=nowParts();const base=Date.UTC(n.y,n.m-1,n.d,12);const out=[];for(let i=1;i<14&&out.length<3;i++){const dt=new Date(base+i*864e5);const wd=DAYS[dt.getUTCDay()];const rs=C.hours[wd]||[];if(!rs.length)continue;const s=toMin(rs[0].start),e=toMin(rs[rs.length-1].end);const cands=[s+60,Math.round((s+e)/120)*60,e-120].filter((v,j,a)=>v>=s&&v+60<=e&&a.indexOf(v)===j);const pick=cands[(i)%cands.length];const label=dt.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',timeZone:'UTC'})+' at '+fmt(pick);out.push(label)}return out}
+function kb(t){const n=norm(t);let best=null,bs=0;for(const e of C.kb){let s=0;for(const k of e.k){if(n.includes(' '+k))s+=k.length>4?2:1}if(s>bs){bs=s;best=e}}return bs>=2?best:null}
+function emergency(t){const n=norm(t);return ['gas smell','smell gas','smells like gas','carbon monoxide','co alarm','burning smell','smoke','sparks'].some(k=>n.includes(k))}
+function bot(t,c){const ty=document.createElement('div');ty.className='typing';ty.innerHTML='<i></i><i></i><i></i>';log.appendChild(ty);log.scrollTop=log.scrollHeight;chipsEl.innerHTML='';setTimeout(()=>{ty.remove();bubble(t,'assistant');chips(c)},520)}
+function startBooking(issue){st={step:issue?'zip':'issue',d:{}};if(issue){st.d.issue=issue;bot((/tune/i.test(issue)?'Good idea before the cold sets in.':'Sorry to hear that.')+' What ZIP code is the home in? I\u2019ll check that '+C.name+' covers it.',[])}else bot('Happy to set that up. What\u2019s going on with your system?',['AC not cooling','No heat','Tune-up','Something else'])}
+function handleStep(t){const v=t.trim();
+ if(st.step==='issue'){st.d.issue=v;st.step='zip';return bot('Got it. What ZIP code is the home in?',[])}
+ if(st.step==='zip'){const z=(v.match(/\b\d{5}\b/)||[])[0];if(!z)return bot('Could you type the 5-digit ZIP code?',[]);if(!C.zips[z]){st.step=null;return bot('Thanks. ZIP '+z+' looks outside the area '+C.name+' lists ('+C.cities.slice(0,5).join(', ')+' and nearby). The office can confirm on '+C.phone+'.',MAIN)}st.d.zip=z;st.d.city=C.zips[z];st.step='slot';st.d.opts=slots();return bot('Good news, '+C.name+' serves '+st.d.city+'. These times are open:',st.d.opts)}
+ if(st.step==='slot'){const idx=st.d.opts.findIndex(o=>norm(o).trim()===norm(v).trim());const m=v.match(/^\s*(first|1|second|2|third|3)/i);st.d.slot=idx>=0?st.d.opts[idx]:m?st.d.opts[{first:0,'1':0,second:1,'2':1,third:2,'3':2}[m[1].toLowerCase()]]:st.d.opts[0];st.step='name';return bot('Booked in for '+st.d.slot+'. What name should the technician ask for?',[])}
+ if(st.step==='name'){st.d.name=v;st.step='contact';return bot('Thanks, '+v.split(' ')[0]+'. What\u2019s the best phone number or email for the confirmation?',[])}
+ if(st.step==='contact'){if(!/@|\d{7,}/.test(v.replace(/\D/g,'').length>=7?'0000000':v))return bot('Could you share a phone number or an email address?',[]);st.d.contact=v;st.step=null;
+  bot('You\u2019re booked! '+C.name+' will see you '+st.d.slot+' in '+st.d.city+' for: '+st.d.issue+'. A confirmation goes to '+v+'.',['Ask another question']);
+  setTimeout(()=>{block('booking-card','<strong>Visit confirmed</strong><span class="slot">'+esc(st.d.slot)+'</span><br>'+esc(st.d.name)+' · '+esc(st.d.city)+' '+esc(st.d.zip)+'<br>Issue: '+esc(st.d.issue));block('mail-preview','<b>Email the owner would get</b>\nTo: '+esc(C.ownerEmail)+'\nSubject: New booking: '+esc(st.d.name)+', '+esc(st.d.slot)+'\n'+esc(st.d.issue)+' · '+esc(st.d.city)+' '+esc(st.d.zip)+' · '+esc(st.d.contact)+'\n(Demo only, nothing is really sent.)')},600);return}
+}
+function reply(t){
+ if(emergency(t)){st.step=null;return bot('If you smell gas or a CO alarm is going off, please leave the home now and call 911 or your gas company from outside. Then call '+C.name+' at '+C.phone+'.',['Book a visit'])}
+ if(st.step)return handleStep(t);
+ const n=norm(t);
+ if(/ (no heat|not heating|furnace|heater) /.test(n)&&!/ (price|cost|how much) /.test(n))return startBooking('No heat / furnace problem');
+ if(/ (ac|a c|air conditioner|not cooling|no cool|cooling) /.test(n)&&/ (not|isn t|won t|broken|no |warm|stopped)/.test(n))return startBooking('AC not cooling');
+ if(/ (book|schedule|appointment|visit|someone out|come out|tune up|tune-up|maintenance) /.test(n))return startBooking(/tune|maint/.test(n)?'Tune-up / maintenance':'');
+ if(/ (hours?|open|opening|close|closed|weekends?|sundays?|saturdays?|holidays?) /.test(n))return bot(C.hoursText+' '+openState(),['Book a visit','Do you serve my area?']);
+ if(/ (areas?|serve|serving|zip|cover|covers|near) /.test(n)){const z=(t.match(/\b\d{5}\b/)||[])[0];const cy=C.cities.find(c=>n.includes(' '+c.toLowerCase().replace(/[^a-z0-9 ]+/g,' ')+' '));if(cy&&!z)return bot('Yes, '+C.name+' serves '+cy+'. Want me to book a visit? I\u2019ll just need your ZIP.',['Book a visit']);if(z)return bot(C.zips[z]?'Yes, '+C.name+' serves '+C.zips[z]+' ('+z+'). Want me to book a visit?':'ZIP '+z+' isn\u2019t on '+C.name+'\u2019s list. Call '+C.phone+' to double-check.',['Book a visit']);return bot(C.name+' serves '+C.cities.join(', ')+'. Type your ZIP and I\u2019ll check it.',[])}
+ const e=kb(t);if(e)return bot(e.a,['Book a visit','What are your hours?']);
+ if(/\b\d{5}\b/.test(t))return reply('area '+t);
+ bot('I don\u2019t have that in '+C.name+'\u2019s info, so the team would confirm it. I can book you a visit, or you can call '+C.phone+'.',MAIN);
+}
+function send(t){if(!t||!t.trim())return;if(t==='Ask another question'){bubble(t,'user');bot('Sure, what else can I help with?',MAIN);return}bubble(t,'user');reply(t)}
+form.addEventListener('submit',ev=>{ev.preventDefault();const t=inp.value;inp.value='';send(t)});
+bubble(C.greet,'assistant');chips(MAIN);
+})();
+</script>
+</body>
+</html>
