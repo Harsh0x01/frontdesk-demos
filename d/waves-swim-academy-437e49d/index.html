@@ -190,7 +190,7 @@ function slots(){const n=now();const base=Date.UTC(n.y,n.m-1,n.d,12);const out=[
 function svcMatch(t){const n=norm(t);let best=null,bs=0;for(const s of C.services){let sc=norm(s.name).trim()===n.trim()?9:0;for(const k of s.k){if(n.includes(' '+k+' ')||n.includes(' '+k))sc+=k.length>5?2:1}if(sc>bs){bs=sc;best=s}}return bs>=1?best:null}
 function kb(t){const n=norm(t);let best=null,bs=0;for(const e of C.kb){let s=0;for(const k of e.k){if(n.includes(' '+k))s+=k.length>4?2:1}if(s>bs){bs=s;best=e}}return bs>=2?best:null}
 function emergency(t){if(!C.emergency)return false;const n=norm(t);return C.emergency.k.some(k=>n.includes(' '+k))}
-const svcLine=s=>s.name+(s.price?' ('+s.price+')':'')+'. '+s.desc;
+const svcLine=s=>/AED/.test(s.desc)||!s.price||s.price==='Quote'?s.name+': '+s.desc:s.name+' ('+s.price+'): '+s.desc;
 function startBooking(svc,seed){st={step:0,d:{},svc:svc||null,seed:seed||''};
  if(svc){return ask(0,svc.name===C.services[0].name&&C.bookWord==='free assessment'?'Sure, I\u2019ll book '+C.bookLabel.slice(5)+'. ':'Sure, I\u2019ll book '+C.bookLabel.slice(5)+' for '+svc.name+'. ')}
  st.step=-2;bot('Happy to set that up. What would you like to book?',C.bookChips.concat(['Something else']))}
@@ -207,7 +207,7 @@ function handle(t){const v=t.trim();
   if(f.area){if(C.areaAll)pre=C.areaAll+' ';else{const hit=(C.areas||[]).find(a=>norm(v).includes(norm(a).trim())||norm(a).includes(norm(v).trim()));pre=hit?'Good, '+C.short+' covers '+hit+'. ':C.areaMiss+' '}}
   if(f.size&&st.svc&&/monthly/i.test(st.svc.name)){const p=C.sizes[v];pre=p?(/request/.test(p)?'Pools over 70 m\u00b2 are '+p+', so the team will confirm after the first visit. ':'For that size, monthly maintenance is '+p+' a month (excl. VAT). '):'No problem, the team measures it on the first visit. '}
   if(f.age){const a=norm(v);const prog=/under 3/.test(a)?'Baby Swim':/adult/.test(a)?'Adults':/teen/.test(a)?'Stroke Development or Squads':'Learn To Swim or Stroke Development';st.d.program=prog;pre='The assessment will place them in the right group, most likely '+prog+'. '}
-  if(f.key==='car')pre='Nice. ';
+  if(f.key==='car')pre='Got it, '+v+'. ';
   return ask(st.step+1,pre)}
  if(st.step===99){const m=v.match(/^\s*(first|1|second|2|third|3)\b/i);const idx=st.d.opts.findIndex(o=>norm(o).trim()===norm(v).trim());st.d.slot=idx>=0?st.d.opts[idx]:m?st.d.opts[{first:0,'1':0,second:1,'2':1,third:2,'3':2}[m[1].toLowerCase()]]:st.d.opts[0];st.step=100;return bot('Holding '+st.d.slot+' for you. What name should I put the '+C.bookWord+' under?',[])}
  if(st.step===100){st.d.name=v;st.step=101;return bot('Thanks, '+v.split(' ')[0]+'. What\u2019s the best mobile number or email for the confirmation?',[])}
