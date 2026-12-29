@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Private demo: Peninsula Pools booking assistant</title>
+<meta name="description" content="Private demo of a website booking assistant built for Peninsula Pools.">
+<style>
+:root{--accent:#0369a1;--accent-fg:#fff;--accent-soft:color-mix(in srgb,var(--accent) 8%,#fff);--bg:#ffffff;--fg:#09090b;--muted:#71717a;--muted-bg:#f4f4f5;--border:#e4e4e7;--ring:color-mix(in srgb,var(--accent) 35%,#fff);--radius:12px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:"Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--fg);background:var(--bg);line-height:1.55;-webkit-font-smoothing:antialiased;font-feature-settings:"cv11","ss01"}
+a{color:inherit}
+.wrap{max-width:1140px;margin:0 auto;padding:0 24px}
+.notice{border-bottom:1px solid var(--border);background:#fafafa;font-size:12.5px;color:#52525b}
+.notice .wrap{display:flex;gap:10px;align-items:center;justify-content:center;padding-top:8px;padding-bottom:8px;text-align:center;flex-wrap:wrap}
+.badge{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--border);background:#fff;border-radius:999px;padding:2px 10px;font-size:11.5px;font-weight:600;color:#3f3f46;white-space:nowrap}
+.badge .dot{width:6px;height:6px;border-radius:50%;background:#22c55e}
+header.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.85);backdrop-filter:saturate(180%) blur(8px);border-bottom:1px solid var(--border)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.mark{width:32px;height:32px;border-radius:8px;background:var(--accent);color:var(--accent-fg);display:grid;place-items:center;font-weight:700;font-size:13px;letter-spacing:.02em;flex:none}
+.brand b{font-weight:650;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand span{color:var(--muted);font-size:13px;white-space:nowrap}
+.nav{display:flex;align-items:center;gap:6px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:38px;padding:0 16px;border-radius:9px;font-size:14px;font-weight:550;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:background .15s,border-color .15s,box-shadow .15s;white-space:nowrap}
+.btn-primary{background:var(--fg);color:#fff}.btn-primary:hover{background:#27272a}
+.btn-accent{background:var(--accent);color:var(--accent-fg)}.btn-accent:hover{filter:brightness(1.07)}
+.btn-outline{background:#fff;border-color:var(--border);color:var(--fg)}.btn-outline:hover{background:var(--muted-bg)}
+.btn-ghost{background:transparent;color:#3f3f46}.btn-ghost:hover{background:var(--muted-bg)}
+.hero{padding:56px 0 40px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,460px);gap:48px;align-items:start}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;color:var(--accent);background:var(--accent-soft);border:1px solid color-mix(in srgb,var(--accent) 18%,#fff);border-radius:999px;padding:4px 12px;margin-bottom:18px}
+h1{font-size:clamp(32px,4.6vw,50px);line-height:1.05;letter-spacing:-.035em;font-weight:700;margin:0 0 16px}
+.lede{font-size:17px;color:#52525b;margin:0 0 22px;max-width:54ch}
+.lede strong{color:var(--fg);font-weight:600}
+.steps{list-style:none;padding:0;margin:0 0 26px;display:grid;gap:10px}
+.steps li{display:flex;gap:12px;align-items:flex-start;font-size:14.5px;color:#3f3f46}
+.steps .n{width:22px;height:22px;border-radius:999px;border:1px solid var(--border);display:grid;place-items:center;font-size:12px;font-weight:600;color:var(--fg);flex:none;background:#fff}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 26px;padding:0;list-style:none}
+.facts li{font-size:12.5px;color:#3f3f46;border:1px solid var(--border);border-radius:8px;padding:5px 10px;background:#fff}
+.cta{display:flex;gap:10px;flex-wrap:wrap}
+.card{background:#fff;border:1px solid var(--border);border-radius:var(--radius);box-shadow:0 1px 2px rgba(0,0,0,.04),0 12px 32px -12px rgba(0,0,0,.10)}
+.chat{overflow:hidden;position:sticky;top:84px}
+.chat-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px;border-bottom:1px solid var(--border)}
+.who{display:flex;gap:10px;align-items:center;min-width:0}
+.avatar{width:34px;height:34px;border-radius:999px;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:650;font-size:13px;flex:none}
+.who b{display:block;font-size:14px;font-weight:600;line-height:1.2}
+.who small{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:12px}
+.who small i{width:6px;height:6px;border-radius:50%;background:#22c55e;display:inline-block}
+.log{height:400px;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px;background:#fafafa}
+.msg{max-width:86%;padding:9px 13px;border-radius:14px;font-size:14px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+.msg.bot{align-self:flex-start;background:#fff;border:1px solid var(--border);border-bottom-left-radius:4px}
+.msg.me{align-self:flex-end;background:var(--fg);color:#fff;border-bottom-right-radius:4px}
+.typing{align-self:flex-start;display:inline-flex;gap:4px;padding:12px 14px;background:#fff;border:1px solid var(--border);border-radius:14px}
+.typing i{width:6px;height:6px;border-radius:50%;background:#a1a1aa;animation:b 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes b{0%,80%,100%{opacity:.3}40%{opacity:1}}
+.chipbar{display:flex;flex-wrap:wrap;gap:6px;padding:10px 14px 0;background:#fff;border-top:1px solid var(--border)}
+.chipbar:empty{display:none}
+.chipbar button{font:inherit;font-size:12.5px;font-weight:550;height:30px;padding:0 11px;border-radius:999px;border:1px solid var(--border);background:#fff;color:#18181b;cursor:pointer}
+.chipbar button:hover{background:var(--muted-bg)}
+.composer{display:flex;gap:8px;padding:12px 14px;background:#fff}
+.chipbar:empty + .composer{border-top:1px solid var(--border)}
+.composer input{flex:1;min-width:0;height:40px;font:inherit;font-size:14px;border:1px solid var(--border);border-radius:9px;padding:0 12px;outline:none}
+.composer input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--ring)}
+.composer button{height:40px;padding:0 14px;border-radius:9px;border:0;background:var(--fg);color:#fff;font:inherit;font-size:14px;font-weight:550;cursor:pointer}
+.chat-foot{padding:9px 14px;border-top:1px solid var(--border);font-size:11.5px;color:var(--muted);background:#fff}
+.booked{align-self:stretch;border:1px solid var(--border);background:#fff;border-radius:12px;padding:12px 14px;font-size:13.5px}
+.booked .h{display:flex;align-items:center;gap:8px;font-weight:600;margin-bottom:6px}
+.booked .h i{width:18px;height:18px;border-radius:999px;background:#16a34a;color:#fff;display:grid;place-items:center;font-style:normal;font-size:11px}
+.booked dl{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;margin:0}
+.booked dt{color:var(--muted)}.booked dd{margin:0;font-weight:500}
+.mail{align-self:stretch;border:1px dashed #d4d4d8;background:#fff;border-radius:12px;padding:11px 13px;font-size:12.5px;color:#3f3f46;white-space:pre-wrap;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;line-height:1.55}
+.mail b{font-family:"Inter",ui-sans-serif,system-ui,sans-serif;font-size:12px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.04em;display:block;margin-bottom:4px}
+section.block{padding:40px 0;border-top:1px solid var(--border)}
+.sec-h{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:20px;flex-wrap:wrap}
+h2{font-size:24px;letter-spacing:-.02em;margin:0;font-weight:650}
+.sub{color:var(--muted);font-size:14px;margin:4px 0 0}
+table.menu{width:100%;border-collapse:separate;border-spacing:0;font-size:14px}
+.menu th{text-align:left;font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;padding:10px 16px;border-bottom:1px solid var(--border);background:#fafafa}
+.menu td{padding:13px 16px;border-bottom:1px solid var(--border);vertical-align:top}
+.menu tr:last-child td{border-bottom:0}
+.menu td.name{font-weight:600;width:28%}
+.menu td.desc{color:#52525b}
+.menu td.price{text-align:right;white-space:nowrap;font-weight:600;font-variant-numeric:tabular-nums}
+.menu td.price.q{color:var(--muted);font-weight:500}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.pad{padding:20px}
+.pad h3{margin:0 0 12px;font-size:15px;font-weight:600}
+.hours{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:14px}
+.hours li{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dashed var(--border);padding-bottom:6px}
+.hours li:last-child{border-bottom:0}
+.hours li span{color:var(--muted)}
+.small{font-size:12.5px;color:var(--muted);margin:10px 0 0}
+.pills{display:flex;flex-wrap:wrap;gap:6px}
+.pills span{font-size:13px;border:1px solid var(--border);border-radius:999px;padding:3px 10px;background:#fafafa}
+details.faq{border-bottom:1px solid var(--border);padding:14px 0}
+details.faq:last-child{border-bottom:0}
+details.faq summary{cursor:pointer;font-weight:550;font-size:15px;list-style:none;display:flex;justify-content:space-between;gap:12px}
+details.faq summary::after{content:"+";color:var(--muted);font-weight:400}
+details.faq[open] summary::after{content:"−"}
+details.faq p{margin:8px 0 0;color:#52525b;font-size:14px}
+.offer{display:grid;grid-template-columns:1.3fr 1fr;gap:24px;align-items:center;padding:28px}
+.offer h2{font-size:26px}
+.offer p{color:#52525b;margin:8px 0 0}
+.price-tag{font-size:13px;color:var(--muted)}
+.price-tag b{display:block;font-size:30px;color:var(--fg);letter-spacing:-.02em}
+.checks{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:6px;font-size:14px;color:#3f3f46}
+.checks li::before{content:"✓";color:var(--accent);font-weight:700;margin-right:8px}
+footer{border-top:1px solid var(--border);padding:24px 0 40px;font-size:12.5px;color:var(--muted)}
+footer a{color:#3f3f46}
+@media (max-width:920px){.grid{grid-template-columns:1fr}.chat{position:static}.two,.offer{grid-template-columns:1fr}.nav .btn-ghost{display:none}}
+@media (max-width:560px){.wrap{padding:0 16px}.hero{padding:32px 0 24px}.menu td.desc{display:none}.menu th:nth-child(2){display:none}.brand span{display:none}.log{height:380px}}
+</style>
+</head>
+<body>
+<div class="notice"><div class="wrap"><span class="badge">Private demo</span><span>Built by Harsh Vardhan Sahu for Peninsula Pools. Not the official website. Nothing here makes a real booking or sends real email.</span></div></div>
+<header class="top"><div class="wrap">
+  <div class="brand"><span class="mark">PP</span><b>Peninsula Pools</b><span>· Booking assistant</span></div>
+  <nav class="nav"><a class="btn btn-ghost" href="#menu">What it knows</a><a class="btn btn-ghost" href="#pricing">Pricing</a><a class="btn btn-primary" href="mailto:harshvsahu23@gmail.com?subject=Booking%20assistant%20for%20Peninsula%20Pools&amp;body=Hi%20Harsh%2C%0A%0AI%20tried%20the%20booking%20assistant%20demo%20for%20Peninsula%20Pools%20and%20I%27d%20like%20to%20talk%20about%20it.%0A%0AThanks%2C%0A">I want this</a></nav>
+</div></header>
+<main>
+<section class="hero"><div class="wrap"><div class="grid">
+  <div>
+    <span class="eyebrow">Made for Peninsula Pools · try it in 30 seconds</span>
+    <h1>Peninsula Pools, booking pool visits without the quote-form wait.</h1>
+    <p class="lede">This assistant already knows Peninsula Pools's services, prices, hours and location from the public website. It answers questions and books a visit at any hour, then emails the team the details.</p>
+    <ol class="steps">
+      <li><span class="n">1</span><span>Ask <strong>“how much is monthly maintenance?”</strong>, pick a pool size, choose a time, and see the booking the team would get by email.</span></li>
+      <li><span class="n">2</span><span>Ask anything off-script, like opening hours or what a service includes.</span></li>
+      <li><span class="n">3</span><span>On your real site it sits in the corner and replies in seconds, day or night.</span></li>
+    </ol>
+    <ul class="facts"><li>Pool maintenance and repair, Al Quoz</li><li>Call +971 54 218 9059</li><li>peninsulapools.ae</li></ul>
+    <div class="cta"><a class="btn btn-accent" href="mailto:harshvsahu23@gmail.com?subject=Booking%20assistant%20for%20Peninsula%20Pools&amp;body=Hi%20Harsh%2C%0A%0AI%20tried%20the%20booking%20assistant%20demo%20for%20Peninsula%20Pools%20and%20I%27d%20like%20to%20talk%20about%20it.%0A%0AThanks%2C%0A">I'd like this on my site</a><a class="btn btn-outline" href="#menu">See the info it uses</a></div>
+  </div>
+  <div class="card chat" id="chat">
+    <div class="chat-head"><div class="who"><span class="avatar">PP</span><div><b>Peninsula Pools assistant</b><small><i></i>Replies instantly</small></div></div><span class="badge">Demo</span></div>
+    <div class="log" id="log" aria-live="polite"></div>
+    <div class="chipbar" id="chips"></div>
+    <form class="composer" id="composer" autocomplete="off"><input id="msg" type="text" placeholder="Type a message…" aria-label="Message"><button type="submit">Send</button></form>
+    <div class="chat-foot">Demo with scripted answers from peninsulapools.ae. Times shown in Dubai time.</div>
+  </div>
+</div></div></section>
+
+<section class="block" id="menu"><div class="wrap">
+  <div class="sec-h"><div><h2>What the assistant knows</h2><p class="sub">Taken from peninsulapools.ae. Your team can change any of it.</p></div></div>
+  <div class="card" style="overflow:hidden"><table class="menu"><thead><tr><th>Service</th><th>Details</th><th style="text-align:right">Price</th></tr></thead><tbody><tr><td class="name">Monthly maintenance</td><td class="desc">Twice-weekly visits at agreed times: pool cleaning, plant room maintenance, chemicals and consumables, spare parts assistance, bacteria test and a maintenance report.</td><td class="price">from AED 450/month</td></tr><tr><td class="name">Leak repair</td><td class="desc">Finding and fixing pool leaks.</td><td class="price q">Quote</td></tr><tr><td class="name">Pool fittings</td><td class="desc">Repairing or updating pool fittings.</td><td class="price q">Quote</td></tr><tr><td class="name">Pump house check</td><td class="desc">Checks of the pump house and equipment.</td><td class="price q">Quote</td></tr><tr><td class="name">Chiller &amp; heater servicing</td><td class="desc">Servicing pool chillers and heaters.</td><td class="price q">Quote</td></tr><tr><td class="name">Balance tank cleaning</td><td class="desc">Cleaning the water balance tank.</td><td class="price q">Quote</td></tr><tr><td class="name">Sand filter change</td><td class="desc">Replacing the filter sand.</td><td class="price q">Quote</td></tr></tbody></table></div>
+  <div class="two" style="margin-top:16px">
+    <div class="card pad"><h3>Opening hours</h3><ul class="hours"><li>Mon<span>8 AM – 5 PM</span></li><li>Tue<span>8 AM – 5 PM</span></li><li>Wed<span>8 AM – 5 PM</span></li><li>Thu<span>8 AM – 5 PM</span></li><li>Fri<span>8 AM – 5 PM</span></li><li>Sat<span>Closed</span></li><li>Sun<span>Closed</span></li></ul><p class="small">Hours aren&#x27;t listed on the website; demo shows weekday slots.</p></div>
+    <div class="card pad"><h3>Location &amp; contact</h3><p style="margin:0;font-size:14px">Al Quoz Warehouse 13, Kunooz 6 Street, Al Quoz Industrial Area 1, Dubai</p><p style="margin:10px 0 0;font-size:14px"><a href="tel:+971542189059">+971 54 218 9059</a> · contact@peninsulapools.ae</p></div>
+  </div>
+</div></section>
+
+<section class="block"><div class="wrap">
+  <div class="sec-h"><div><h2>Questions it answers</h2><p class="sub">A few of the answers it gives from Peninsula Pools's own information.</p></div></div>
+  <div class="card pad" style="padding-top:6px;padding-bottom:6px"><details class="faq"><summary>How much is monthly maintenance?</summary><p>From AED 450 a month for pools under 30 m² up to AED 700 for 60–70 m² (excl. VAT).</p></details><details class="faq"><summary>What&#x27;s included?</summary><p>Cleaning, plant room maintenance, chemicals and consumables, spare parts assistance, a bacteria test and a maintenance report.</p></details><details class="faq"><summary>How often do you visit?</summary><p>Twice a week at agreed times.</p></details><details class="faq"><summary>Do you help in an emergency?</summary><p>Maintenance clients get 7/7 support in an emergency.</p></details></div>
+</div></section>
+
+<section class="block" id="pricing"><div class="wrap">
+  <div class="card offer">
+    <div><h2>Want this on Peninsula Pools's website?</h2><p>I set it up on your site, connect it to your email or calendar, and keep the answers up to date. You don't need to change anything you use today.</p>
+      <ul class="checks"><li>Answers and books 24/7, including when the office is closed</li><li>Every booking lands in your inbox with the customer's details</li><li>Setup and changes done for you</li></ul></div>
+    <div><div class="price-tag"><b>Free</b>until it books your first 3 appointments</div><p class="price-tag" style="margin-top:10px">then AED 699/month. Cancel any time.</p><div class="cta" style="margin-top:16px"><a class="btn btn-accent" href="mailto:harshvsahu23@gmail.com?subject=Booking%20assistant%20for%20Peninsula%20Pools&amp;body=Hi%20Harsh%2C%0A%0AI%20tried%20the%20booking%20assistant%20demo%20for%20Peninsula%20Pools%20and%20I%27d%20like%20to%20talk%20about%20it.%0A%0AThanks%2C%0A">I'd like this</a></div></div>
+  </div>
+</div></section>
+</main>
+<footer><div class="wrap">
+  <p>Private demo made by Harsh Vardhan Sahu to show a website booking assistant for Peninsula Pools. Not affiliated with or endorsed by Peninsula Pools; details come from its public website (peninsulapools.ae). No real bookings, emails or messages are sent from this page.</p>
+  <p>Not interested? <a href="mailto:harshvsahu23@gmail.com?subject=Not%20interested%3A%20Peninsula%20Pools&amp;body=Please%20don%27t%20contact%20me%20again%20about%20this.">Tell me here</a> and I won't follow up.</p>
+</div></footer>
+<script>
+(function(){
+const C={"name": "Peninsula Pools", "short": "Peninsula Pools", "phone": "+971 54 218 9059", "hours": {"monday": [{"start": "08:00", "end": "17:00"}], "tuesday": [{"start": "08:00", "end": "17:00"}], "wednesday": [{"start": "08:00", "end": "17:00"}], "thursday": [{"start": "08:00", "end": "17:00"}], "friday": [{"start": "08:00", "end": "17:00"}], "saturday": [], "sunday": []}, "hoursText": "The website doesn't list opening hours, so the times here are demo examples and the team confirms them. Maintenance clients get 7/7 support in an emergency.", "ownerEmail": "contact@peninsulapools.ae", "services": [{"name": "Monthly maintenance", "desc": "Twice-weekly visits at agreed times: pool cleaning, plant room maintenance, chemicals and consumables, spare parts assistance, bacteria test and a maintenance report.", "price": "from AED 450/month", "k": ["monthly", "maintenance", "cleaning", "clean", "package", "plan", "weekly", "contract"]}, {"name": "Leak repair", "desc": "Finding and fixing pool leaks.", "price": "Quote", "k": ["leak", "leaking", "losing water", "water level"]}, {"name": "Pool fittings", "desc": "Repairing or updating pool fittings.", "price": "Quote", "k": ["fitting", "fittings", "light", "lights", "skimmer", "nozzle"]}, {"name": "Pump house check", "desc": "Checks of the pump house and equipment.", "price": "Quote", "k": ["pump", "pump house", "plant room", "motor", "noise"]}, {"name": "Chiller & heater servicing", "desc": "Servicing pool chillers and heaters.", "price": "Quote", "k": ["chiller", "heater", "heating", "cold", "warm", "temperature"]}, {"name": "Balance tank cleaning", "desc": "Cleaning the water balance tank.", "price": "Quote", "k": ["balance tank", "tank"]}, {"name": "Sand filter change", "desc": "Replacing the filter sand.", "price": "Quote", "k": ["sand", "filter", "cloudy", "green", "algae"]}], "bookChips": ["Monthly maintenance", "Leak repair", "Chiller & heater servicing", "Pump house check", "Sand filter change"], "flow": [{"key": "size", "q": "Roughly how big is the pool?", "chips": ["Under 30 m²", "30–40 m²", "40–50 m²", "50–60 m²", "60–70 m²", "Over 70 m²", "Not sure"], "size": true}, {"key": "area", "q": "Which community is the villa in?", "chips": ["Arabian Ranches", "The Springs", "Palm Jumeirah", "Dubai Hills", "Jumeirah Golf Estates"], "area": true}], "areas": [], "areaMiss": null, "areaAll": "Peninsula Pools covers villas and communities across the UAE from its Al Quoz base, so that works.", "sizes": {"Under 30 m²": "AED 450", "30–40 m²": "AED 550", "40–50 m²": "AED 600", "50–60 m²": "AED 650", "60–70 m²": "AED 700", "Over 70 m²": "priced on request"}, "emergency": null, "kb": [{"k": ["included", "include", "what do you do", "covers"], "a": "Monthly maintenance covers pool cleaning, plant room maintenance, chemicals and consumables, spare parts assistance, a bacteria test and a maintenance report, with visits twice a week at agreed times."}, {"k": ["vat"], "a": "Monthly package prices exclude VAT."}, {"k": ["emergency", "urgent"], "a": "Maintenance clients get 7/7 support in an emergency. For anything else, I can book the earliest visit."}, {"k": ["green", "cloudy", "algae"], "a": "Cloudy or green water usually needs a water-quality check and sometimes a filter change. I can book a visit to look at it."}, {"k": ["where", "address", "location", "based"], "a": "Peninsula Pools is based in Al Quoz Industrial Area 1 and works across villas and communities in the UAE."}], "priceIntro": "Monthly maintenance is AED 450 for pools under 30 m², AED 550 for 30–40 m², AED 600 for 40–50 m², AED 650 for 50–60 m² and AED 700 for 60–70 m² (excl. VAT). Bigger pools are priced on request.", "greet": "Hi! I'm the booking assistant for Peninsula Pools. I can price a monthly maintenance plan, or book a visit for a repair or a first check of your pool.", "main": ["Monthly maintenance price", "Book a visit", "Pool leak", "Heater or chiller", "What's included?"], "bookWord": "visit", "vatNote": "", "bookLabel": "Book a visit"};
+const $=id=>document.getElementById(id);
+const log=$('log'),bar=$('chips'),form=$('composer'),inp=$('msg');
+let st={step:-1,d:{},svc:null};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>' '+String(s).toLowerCase().replace(/[’']/g,'').replace(/[^a-z0-9²\u0600-\u06ff ]+/g,' ').replace(/\s+/g,' ')+' ';
+function add(cls,t){const el=document.createElement('div');el.className=cls;el.textContent=t;log.appendChild(el);log.scrollTop=log.scrollHeight;return el}
+function addH(cls,h){const el=document.createElement('div');el.className=cls;el.innerHTML=h;log.appendChild(el);log.scrollTop=log.scrollHeight}
+function chips(a){bar.innerHTML='';(a||[]).forEach(t=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=()=>send(t);bar.appendChild(b)})}
+function bot(t,c,after){const ty=document.createElement('div');ty.className='typing';ty.innerHTML='<i></i><i></i><i></i>';log.appendChild(ty);log.scrollTop=log.scrollHeight;bar.innerHTML='';setTimeout(()=>{ty.remove();add('msg bot',t);chips(c);if(after)after()},480)}
+const DN=['sunday','monday','tuesday','wednesday','thursday','friday','saturday'];
+function now(){const p=new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Dubai',year:'numeric',month:'2-digit',day:'2-digit',weekday:'long',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date());const g=k=>p.find(x=>x.type===k).value;return{y:+g('year'),m:+g('month'),d:+g('day'),wd:g('weekday').toLowerCase(),min:(+g('hour')%24)*60+(+g('minute'))}}
+const toMin=v=>{const[a,b]=v.split(':').map(Number);return a*60+b};
+const fmt=x=>{const h=Math.floor(x/60),m=x%60;return (h%12||12)+(m?':'+String(m).padStart(2,'0'):'')+' '+(h<12?'AM':'PM')};
+function openNow(){const n=now();const r=(C.hours[n.wd]||[]).find(r=>n.min>=toMin(r.start)&&n.min<toMin(r.end));return r?'Right now it\u2019s open until '+fmt(toMin(r.end))+' (Dubai time).':'It\u2019s closed right now (Dubai time), but I can still book you in.'}
+function slots(){const n=now();const base=Date.UTC(n.y,n.m-1,n.d,12);const out=[];for(let i=1;i<15&&out.length<3;i++){const dt=new Date(base+i*864e5);const wd=DN[dt.getUTCDay()];const rs=C.hours[wd]||[];if(!rs.length||(dt.getUTCMonth()===0&&dt.getUTCDate()===1))continue;const s=toMin(rs[0].start),e=toMin(rs[rs.length-1].end);const c=[s+60,Math.round((s+e)/60)*30,e-90].map(v=>Math.round(v/30)*30).filter((v,j,a)=>v>=s&&v+30<=e&&a.indexOf(v)===j);const pick=c[i%c.length];out.push(dt.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',timeZone:'UTC'})+', '+fmt(pick))}return out}
+function svcMatch(t){const n=norm(t);let best=null,bs=0;for(const s of C.services){let sc=norm(s.name).trim()===n.trim()?9:0;for(const k of s.k){if(n.includes(' '+k+' ')||n.includes(' '+k))sc+=k.length>5?2:1}if(sc>bs){bs=sc;best=s}}return bs>=1?best:null}
+function kb(t){const n=norm(t);let best=null,bs=0;for(const e of C.kb){let s=0;for(const k of e.k){if(n.includes(' '+k))s+=k.length>4?2:1}if(s>bs){bs=s;best=e}}return bs>=2?best:null}
+function emergency(t){if(!C.emergency)return false;const n=norm(t);return C.emergency.k.some(k=>n.includes(' '+k))}
+const svcLine=s=>s.name+(s.price?' ('+s.price+')':'')+'. '+s.desc;
+function startBooking(svc,seed){st={step:0,d:{},svc:svc||null,seed:seed||''};
+ if(svc){return ask(0,svc.name===C.services[0].name&&C.bookWord==='free assessment'?'Sure, I\u2019ll book '+C.bookLabel.slice(5)+'. ':'Sure, I\u2019ll book '+C.bookLabel.slice(5)+' for '+svc.name+'. ')}
+ st.step=-2;bot('Happy to set that up. What would you like to book?',C.bookChips.concat(['Something else']))}
+function ageChip(n){return n<3?'Under 3':n<=5?'3 to 5':n<=12?'6 to 12':n<=17?'Teen':'Adult'}
+function ask(i,prefix){st.step=i;const f=C.flow[i];if(!f)return offerSlots(prefix||'');
+ if(f.age&&st.seed){const m=norm(st.seed).match(/ (\d{1,2}) /);if(m&&/ (year|years|yr|old|is|aged|age|son|daughter|kid|child|boy|girl) /.test(norm(st.seed))){st.seed='';return handle(ageChip(+m[1]))}if(/ (adult|myself|me) /.test(norm(st.seed))){st.seed='';return handle('Adult')}}
+ bot((prefix||'')+f.q,f.chips)}
+function reAsk(){const i=st.step;if(i>=0&&i<C.flow.length)return bot('Back to your booking: '+C.flow[i].q,C.flow[i].chips);if(i===99)return bot('Back to your booking: which time works?',st.d.opts);if(i===100)return bot('Back to your booking: what name should I put it under?',[]);if(i===101)return bot('Back to your booking: what\u2019s the best mobile number or email?',[]);if(i===-2)return bot('Back to your booking: what would you like to book?',C.bookChips)}
+const isQ=t=>/\?\s*$/.test(t)||/^(how|what|when|where|which|do|does|are|is|can|could|will|whats|what's)\b/i.test(t.trim());
+function offerSlots(prefix){st.step=99;st.d.opts=slots();bot((prefix||'')+'These '+C.bookWord+' times are open:',st.d.opts)}
+function handle(t){const v=t.trim();
+ if(st.step===-2){const s=svcMatch(v);st.svc=s||{name:v,price:'',desc:''};return ask(0,'')}
+ if(st.step>=0&&st.step<C.flow.length){const f=C.flow[st.step];st.d[f.key]=v;let pre='';
+  if(f.area){if(C.areaAll)pre=C.areaAll+' ';else{const hit=(C.areas||[]).find(a=>norm(v).includes(norm(a).trim())||norm(a).includes(norm(v).trim()));pre=hit?'Good, '+C.short+' covers '+hit+'. ':C.areaMiss+' '}}
+  if(f.size&&st.svc&&/monthly/i.test(st.svc.name)){const p=C.sizes[v];pre=p?(/request/.test(p)?'Pools over 70 m\u00b2 are '+p+', so the team will confirm after the first visit. ':'For that size, monthly maintenance is '+p+' a month (excl. VAT). '):'No problem, the team measures it on the first visit. '}
+  if(f.age){const a=norm(v);const prog=/under 3/.test(a)?'Baby Swim':/adult/.test(a)?'Adults':/teen/.test(a)?'Stroke Development or Squads':'Learn To Swim or Stroke Development';st.d.program=prog;pre='The assessment will place them in the right group, most likely '+prog+'. '}
+  if(f.key==='car')pre='Nice. ';
+  return ask(st.step+1,pre)}
+ if(st.step===99){const m=v.match(/^\s*(first|1|second|2|third|3)\b/i);const idx=st.d.opts.findIndex(o=>norm(o).trim()===norm(v).trim());st.d.slot=idx>=0?st.d.opts[idx]:m?st.d.opts[{first:0,'1':0,second:1,'2':1,third:2,'3':2}[m[1].toLowerCase()]]:st.d.opts[0];st.step=100;return bot('Holding '+st.d.slot+' for you. What name should I put the '+C.bookWord+' under?',[])}
+ if(st.step===100){st.d.name=v;st.step=101;return bot('Thanks, '+v.split(' ')[0]+'. What\u2019s the best mobile number or email for the confirmation?',[])}
+ if(st.step===101){if(!(/@/.test(v)||v.replace(/\D/g,'').length>=7))return bot('Could you share a mobile number or an email address?',[]);st.d.contact=v;st.step=-1;return confirm()}
+}
+function confirm(){const d=st.d,s=st.svc;const rows=[['When',d.slot],['For',s.name]];C.flow.forEach(f=>{if(d[f.key])rows.push([f.key==='details'?'Notes':f.key==='area'?'Area':f.key==='size'?'Pool size':f.key==='car'?'Car':f.key==='age'?'Swimmer':f.key==='venue'?'Venue':f.key==='first'?'First visit':f.key,d[f.key]])});rows.push(['Name',d.name],['Contact',d.contact]);
+ bot('You\u2019re booked in. '+C.short+' will see you '+d.slot+' (Dubai time). A confirmation goes to '+d.contact+'.',['Ask another question'],()=>{
+  addH('booked','<div class="h"><i>\u2713</i>'+esc(C.bookWord.charAt(0).toUpperCase()+C.bookWord.slice(1))+' confirmed</div><dl>'+rows.map(r=>'<dt>'+esc(r[0])+'</dt><dd>'+esc(r[1])+'</dd>').join('')+'</dl>');
+  addH('mail','<b>Email the team would get</b>To: '+esc(C.ownerEmail)+'\nSubject: New '+esc(C.bookWord)+': '+esc(d.name)+', '+esc(d.slot)+'\n\n'+rows.map(r=>esc(r[0])+': '+esc(r[1])).join('\n')+'\n\n(Demo only. Nothing is really sent.)')})}
+function reply(t){
+ if(emergency(t)){st.step=-1;return bot(C.emergency.a,C.main)}
+ if(st.step!==-1){if(isQ(t)&&!(st.step>=0&&st.step<C.flow.length&&!C.flow[st.step].chips.length)){const saved=st.step,sd=st.d,sv=st.svc;st.step=-1;general(t);if(st.step===-1){st.step=saved;st.d=sd;st.svc=sv;reAsk()}return}return handle(t)}
+ general(t)}
+function general(t){
+ const n=norm(t);
+ if(/ (book|booking|appointment|schedule|reserve|slot|visit|come out|drop off|drop-off|assessment|trial|sign up|enrol|enroll|register) /.test(n)){return startBooking(svcMatch(t.replace(/book(ing)?|appointment|schedule|a |an /gi,' ')))}
+ if(/ (hours|open|opening|close|closed|closing|sunday|sundays|saturday|weekend|today|tomorrow|timing|timings) /.test(n))return bot(C.hoursText+' '+openNow(),[C.bookLabel]);
+ if(/ (price|prices|cost|costs|how much|rate|rates|fee|fees|charge|aed|dirham) /.test(n)){const s=svcMatch(t);if(s&&s.price&&s.price!=='Quote')return bot(svcLine(s)+(C.vatNote||'')+' Want me to book it?',['Book '+s.name,'Other prices']);const e=kb(t);if(e)return bot(e.a,[C.bookLabel]);return bot(C.priceIntro,[C.bookLabel])}
+ if(C.areas&&/ (area|areas|cover|serve|community|communities|come to|location|near) /.test(n)&&!/ (where are you|address) /.test(n)){const hit=C.areas.find(a=>n.includes(norm(a)));if(C.areaAll)return bot(C.areaAll.replace(/, so that works\./,'.')+' Want me to book '+C.bookLabel.slice(5)+'?',[C.bookLabel]);return bot(hit?'Yes, '+C.short+' covers '+hit+'. Want me to book '+C.bookLabel.slice(5)+'?':'That community isn\u2019t on the list on '+C.short+'\u2019s website ('+C.areas.join(', ')+'), but the team covers more of Dubai and confirms when they call. Want me to book '+C.bookLabel.slice(5)+'?',[C.bookLabel])}
+ if(/ (which program|which class|what program|right program|my son|my daughter|my child|my kid|years old|year old|age) /.test(n)&&C.flow.some(f=>f.age))return startBooking(C.services[0],t);
+ const e=kb(t);if(e)return bot(e.a,[C.bookLabel,'Opening hours']);
+ const s=svcMatch(t);if(s&&/ (not|isnt|isn t|wont|won t|broken|stopped|leak|leaking|dripping|noise|noisy|warm|need|needs|want|would like|id like|looking for|losing|green|cloudy) /.test(n)&&!/ (what|how|does|do you|include|includes|is it) /.test(n))return startBooking(s);
+ if(s)return bot(svcLine(s)+' Want me to book it?',['Book '+s.name,'Opening hours']);
+ bot('I don\u2019t have that in '+C.short+'\u2019s info, so the team would confirm it. I can book you in now, or you can call '+C.phone+'.',C.main);
+}
+function send(t){if(!t||!t.trim())return;add('msg me',t);
+ if(t==='Ask another question'){st.step=-1;return bot('Sure, what else can I help with?',C.main)}
+ if(t==='Other prices'){return bot(C.priceIntro,[C.bookLabel])}
+ if(t==='Opening hours'){return bot(C.hoursText+' '+openNow(),[C.bookLabel])}
+ if(t==='Something else'&&st.step===-2){return bot('No problem, just type what you need.',[])}
+ if(/^Book /.test(t)&&st.step<0){const s=C.services.find(x=>t==='Book '+x.name)||svcMatch(t.replace(/^Book (a |an )?/,''));if(s)return startBooking(s);if(C.flow.some(f=>f.age))return startBooking(C.services[0]);return startBooking(null)}
+ reply(t)}
+form.addEventListener('submit',ev=>{ev.preventDefault();const t=inp.value;inp.value='';send(t)});
+add('msg bot',C.greet);chips(C.main);
+})();
+</script>
+</body>
+</html>
