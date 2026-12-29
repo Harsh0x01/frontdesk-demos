@@ -201,7 +201,7 @@ function ask(i,prefix){st.step=i;const f=C.flow[i];if(!f)return offerSlots(prefi
 function reAsk(){const i=st.step;if(i>=0&&i<C.flow.length)return bot('Back to your booking: '+C.flow[i].q,C.flow[i].chips);if(i===99)return bot('Back to your booking: which time works?',st.d.opts);if(i===100)return bot('Back to your booking: what name should I put it under?',[]);if(i===101)return bot('Back to your booking: what\u2019s the best mobile number or email?',[]);if(i===-2)return bot('Back to your booking: what would you like to book?',C.bookChips)}
 const isQ=t=>/\?\s*$/.test(t)||/^(how|what|when|where|which|do|does|are|is|can|could|will|whats|what's)\b/i.test(t.trim());
 function offerSlots(prefix){st.step=99;st.d.opts=slots();bot((prefix||'')+'These '+C.bookWord+' times are open:',st.d.opts)}
-function handle(t){const v=t.trim();
+function handle(t){let v=t.trim();const dg=v.match(/^([1-9])$/);if(dg){const list=st.step===-2?C.bookChips:(st.step>=0&&st.step<C.flow.length?C.flow[st.step].chips:[]);if(list[+dg[1]-1])v=list[+dg[1]-1]}
  if(st.step===-2){const s=svcMatch(v);st.svc=s||{name:v,price:'',desc:''};return ask(0,'')}
  if(st.step>=0&&st.step<C.flow.length){const f=C.flow[st.step];st.d[f.key]=v;let pre='';
   if(f.area){if(C.areaAll)pre=C.areaAll+' ';else{const hit=(C.areas||[]).find(a=>norm(v).includes(norm(a).trim())||norm(a).includes(norm(v).trim()));pre=hit?'Good, '+C.short+' covers '+hit+'. ':C.areaMiss+' '}}
